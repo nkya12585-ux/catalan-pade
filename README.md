@@ -7,7 +7,7 @@ For $F(z)=\sum_{k\ge0}z^k/(2k+1)^2$, let $R_n$ be its Padé approximant of type 
 The draft derives simultaneous convergence to Catalan’s constant $G$ over the reals and to the Kubota–Leopoldt value $\zeta_2(2)$ over the 2-adic numbers. With $T_n$ the Chebyshev polynomial of the first kind, the error estimates are
 
 $$
-0<G-R_n\le G/T_n(3)^2,\qquad
+0 < G-R_n\le G/T_n(3)^2,\qquad
 v_2(\zeta_2(2)-R_n)=2v_2(n!)+v_2(n+1)-1.
 $$
 
