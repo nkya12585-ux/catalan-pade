@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,microtype}
+\usepackage[colorlinks,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\ord}{v_2}
+\newcommand{\dd}{\,d}
+\title{One Pad\'e sequence for Catalan's constant\\ and the $2$-adic value $\zeta_2(2)$}
+\author{Research draft}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate the subdiagonal Pad\'e approximants of a Stieltjes function at $-1$. The resulting rationals converge to Catalan's constant over the reals and to the Kubota--Leopoldt value $\zeta_2(2)$ over $\Q_2$. A congruence modulo four for normalized Cauchy permanents gives the exact valuation of every $2$-adic error. A variational argument gives a geometric real error bound. We make no claim of priority or of irrationality for the real limit.
+\end{abstract}
+\section{The two limits}
+Put $v=\ord$, with $v(2)=1$, and let
+\[
+ F(z)=\sum_{j\ge0}\frac{z^j}{(2j+1)^2}
+ =\int_0^1\frac{d\mu(t)}{1-zt},\qquad
+ d\mu(t)=\frac{-\log t}{4\sqrt t}\,dt.
+\]
+The equality follows by integrating the geometric series for $|z|<1$, and extends to $z=-1$ by absolute summability of the integrated terms. Thus $G=F(-1)$ is Catalan's constant. Write $R_0=0$ and $R_n=[n-1/n]_F(-1)$ for $n\ge1$, with the expansion taken at zero.
+\begin{theorem}
+For $n\ge0$, with $T_n(\cos\theta)=\cos(n\theta)$,
+\[
+ 0<G-R_n\le \frac{G}{T_n(3)^2},\qquad
+ v\bigl(\zeta_2(2)-R_n\bigr)=2v(n!)+v(n+1)-1.
+\]
+For every $n\ge1$ the reduced denominator of $R_n$ is twice an odd integer.
+\end{theorem}
+The first values are $9/10$ and $56575/61794$. The irrationality of the second limit is known from Calegari and Beukers \cite{C,B}. Beukers explains the character convention on p.~2. Our main question is how both limits arise from the same rational sequence.
+\section{Orthogonality and a real minimum}
+Write $L(p)=\int p\,d\mu$, let $Q_n$ be the monic orthogonal polynomial of degree $n$, and set
+\[
+ h_n=\det(L(t^{i+j}))_{0\le i,j<n},\quad h_0=1,\qquad
+ H_n=L(Q_n^2)=h_{n+1}/h_n.
+\]
+The Gram matrices are positive definite. The last equality follows by changing to the monic orthogonal basis. All zeros of $Q_n$ lie in $(0,1)$, since otherwise multiplying by the product of its interior sign-changing linear factors would contradict orthogonality.
+Put $P_n(y)=L((Q_n(y)-Q_n(t))/(y-t))$, with $L$ acting on $t$. For $y=1/z$,
+\[
+ F(z)-yP_n(y)/Q_n(y)=\frac{y}{Q_n(y)}L\left(\frac{Q_n(t)}{y-t}\right)=O(z^{2n})
+\]
+by orthogonality at infinity. Multiplying numerator and denominator by $z^n$ gives the required degrees and denominator constant one. Hence $R_n=-P_n(-1)/Q_n(-1)$. In particular
+\[
+ G-R_n=L\left(\frac{Q_n(t)^2}{(1+t)Q_n(-1)^2}\right)
+ =\min_{\deg p\le n,\ p(-1)=1}L\left(\frac{p(t)^2}{1+t}\right)
+\]
+over real polynomials. Indeed $p-Q_n/Q_n(-1)$ is $(1+t)$ times a polynomial of degree below $n$, so the cross term vanishes. Taking $p=1$ in the cross-term identity gives the first equality. Testing $T_n(2t-1)/T_n(-3)$ proves the real estimate, where $2T_n(3)=(3+\sqrt8)^n+(3-\sqrt8)^n$.
+
+\section{A congruence for permanents}
+For $n\ge1$, $0\le i,j<n$, and $y_j\in\Z_2$, put $u_i=i/(1+2i)$ and $w_j=y_j/(1+2y_j)$.
+\begin{lemma}
+\[
+ D(y)=\frac1{n!}\per\left(\frac1{1-4u_iw_j}\right)
+ \equiv 1+2(n-1)\sum_j y_j\pmod4.
+\]
+\end{lemma}
+\begin{proof}
+Expand each column geometrically. For a fixed monomial in the $w_j$ with $k$ positive exponents $r_1,\ldots,r_k$ of sum $d$, its coefficient is
+\[
+ \frac{4^d}{(n)_k}\sum_{i_1,\ldots,i_k\ {\rm distinct}}\prod_{\ell=1}^k u_{i_\ell}^{r_\ell},
+ \qquad (n)_k=n(n-1)\cdots(n-k+1).
+\]
+Replace $2$ in $u_i$ by a variable $X$. The coefficient $S_h(n)$ of $X^h$ in the sum is an integer-valued polynomial in $n$ of degree at most $M=k+d+h$. Indeed, expansion gives products of powers of total degree $d+h$. Inclusion-exclusion on equal indices reduces their sums to products of at most $k$ power sums over $0\le i<n$. If $m_a$ counts exponents equal to $a$, each value is divisible by $b=\prod_a m_a!$ by permuting equal-exponent slots freely. Also $S_h(n)=0$ for $0\le n<k$. Newton expansion therefore gives
+\[
+ S_h(n)=b\sum_{j=k}^{M} e_j \binom nj,\quad e_j\in\Z,\qquad
+ \frac{\binom nj}{(n)_k}=\frac{(n-k)_{j-k}}{j!}.
+\]
+After restoring $X=2$, the valuation of the contribution is at least
+\[
+ 2d+h+v(b)-v(M!)\ge d-k+1+v(b).
+\]
+For $d\ge2$ this is at least two, since $d=k$ forces $b=k!$. All expansions converge for fixed $n$ by the crude bound $2d+h-v(n!)$.
+
+For $d=1$ the coefficient is $4\sum_i u_i/n$. For $r\ge1$,
+\[
+ n^{-1}\sum_{i=0}^{n-1}i^r
+ =\sum_{j=1}^r \genfrac{\{}{\}}{0pt}{}{r}{j}\frac{(n-1)_{j-1}}{j+1},
+\]
+where the braces denote Stirling numbers of the second kind. Thus the term $4(-2)^{r-1}$ times this average vanishes modulo four for $r\ge2$, since $2^{r-1}\ge r$ and $v(j+1)\le r-1$ for $j\le r$, $r\ge2$. The $r=1$ term gives $2(n-1)$. Now $w_j\equiv y_j\bmod2$.
+\end{proof}
+\section{The shifted recurrence}
+Let $J=(0,\ldots,n-1)$, and obtain $J'$ by increasing its last entry by one. For either column list $y$, put $C_{ij}=(1+2i+2y_j)^{-1}$. Factoring rows and columns gives
+\[
+ \per C=\frac{n!D(y)}{\prod_i(1+2i)\prod_j(1+2y_j)}.
+\]
+Borchardt's identity $\det(C_{ij}^2)=\det C\cdot\per C$ and the Cauchy formula
+\[
+ \det C=\frac{\prod_{i<j}2(j-i)\,2(y_j-y_i)}{\prod_{i,j}(1+2i+2y_j)}
+\]
+give, for $y=J$,
+\[
+ v(h_n)=n(n-1)+2\sum_{j=0}^{n-1}v(j!)+v(n!).
+\]
+For completeness, divide the squared-entry determinant by $\det C$ and vary the last row parameter $2(n-1)$ as a complex variable. Zeros from coinciding rows cancel by alternation. At each denominator pole the residue of the quotient is the corresponding minor quotient by cofactor expansion, hence the permanent minor by induction. The quotient and permanent both vanish at infinity, proving the identity from the size-one case.
+
+Write $Q_n=t^n-c_nt^{n-1}+\cdots$, $c_0=0$. Cramer's rule gives $c_n$ as the ratio of squared-entry determinants for $J'$ and $J$. The Vandermonde ratio is $n$, the changed denominator column telescopes to $(2n-1)/(4n-1)$, and the permanent contributes the remaining factors:
+\[
+ c_n=n\frac{(2n-1)^2}{(4n-1)(2n+1)}\frac{D(J')}{D(J)}
+ \equiv n\pmod4.
+\]
+Indeed for even $n$ the multiplier is odd, and for odd $n$ both $D$'s and the rational multiplier are one modulo four.
+
+Set $q_n(x)=2^{-n}Q_n(1+2x)$. Expanding $tQ_n$ in the orthogonal basis leaves only indices $n+1,n,n-1$ by symmetry of multiplication by $t$. Comparing coefficients and norms yields
+\[
+ q_{n+1}=(x-\alpha_n)q_n-\beta_n q_{n-1},\quad
+ \alpha_n=(c_{n+1}-c_n-1)/2,\quad
+ \beta_n=H_n/(4H_{n-1})\quad(n\ge1),
+\]
+with $q_0=1$, $q_1=x-\alpha_0$. Thus $\alpha_n\in2\Z_2$ and $v(\beta_n)=v(n(n+1))\ge1$. Induction gives $q_n\equiv x^n\bmod2$, so $v(Q_n(-1))=n$.
+
+The unshifted recurrence also holds for $P_n$ at indices $n\ge1$ because $L(Q_n)=0$. Since $P_0=0$ and $P_1=1$, the determinant $P_nQ_{n-1}-P_{n-1}Q_n$ starts at one and is multiplied by $H_n/H_{n-1}$ at each step. Hence
+\[
+ R_n-R_{n-1}=\frac{-H_{n-1}}{Q_n(-1)Q_{n-1}(-1)},\qquad
+ v(R_n-R_{n-1})=2v((n-1)!)+v(n)-1.
+\]
+Successive valuations differ by $v(n(n+1))>0$. Thus $v(R_n)=-1$ for $n\ge1$, and the limit $G_2$ exists with error valuation equal to that of the first omitted difference.
+
+\section{Identifying the limit}
+Let $\Delta f(x)=f(x+1)-f(x)$ and $f(x)=(1+2x)^{-2}$. The functional $\lambda(p)=L(p((t-1)/2))$ has moments
+\[
+ m_k=\lambda(x^k)=2^{-k}\Delta^kf(0)\in k!\Z_2.
+\]
+Indeed expand $(1+2x)^{-2}$ by the binomial series and use $\Delta^kx^j|_{x=0}=k!\genfrac{\{}{\}}{0pt}{}{j}{k}$, zero for $j<k$. The same bound holds uniformly for all nonnegative integer powers in place of $-2$. Extend $\lambda$ to series with bounded $2$-adic coefficients by summing against $m_k$. This is a coefficientwise prescription and requires no evaluation of the series at the boundary of a disk.
+
+Put $S=\frac12\sum_{k\ge0}(-1)^km_k$. Polynomial division in the definition of $P_n$ gives
+\[
+ S-R_n=\frac{\lambda(q_n(x)/(1+x))}{2q_n(-1)}.
+\]
+In the geometric expansion, $\lambda(q_n x^k)=0$ for $k<n$ by orthogonality, and for $k\ge n$ it belongs to $n!\Z_2$ by integrality. Since the denominator has valuation one, $S=G_2$.
+
+Define $E_j$ by $\operatorname{sech} z=\sum E_jz^j/j!$. Then
+\[
+ E_j=\sum_{k=0}^j(-1/2)^k\Delta^k(1+2x)^j\big|_{x=0},
+\]
+as the exponential generating series on the right is $e^z/(1+(e^{2z}-1)/2)$. For $j_r=2^r-2$, $r\ge2$, odd units raised to $2^r$ tend to one by repeated squaring. Thus each fixed difference converges to the corresponding difference of $f$. The uniform factorial bound controls the tails, giving $2G_2=\lim_r E_{j_r}$.
+
+We use the Kubota--Leopoldt convention of \cite{B}. For odd positive $a$ the interpolation rule is
+\[
+ \zeta_2(1-a)=L(1-a,\chi_{-4}),
+\]
+since the Teichm\"uller twist $\omega^{-a}$ is $\chi_{-4}$ and the Euler factor at two is one. For even $j\ge0$, $L(-j,\chi_{-4})=E_j/2$: the Mellin kernel $\sum_{k\ge0}(-1)^ke^{-(2k+1)t}=1/(2\cosh t)$ has Taylor coefficient $E_j/(2j!)$. Subtracting its Taylor polynomial through degree $j$ on $(0,1)$ continues the Mellin integral to a neighborhood of $-j$ with that residue, while $\Gamma(s)$ has residue $1/j!$ there. Taking $a=j_r+1$ and using continuity at $2$ gives
+\[
+ \boxed{G_2=\lim_r\zeta_2(-j_r)=\zeta_2(2).}
+\]
+This completes the proof of Theorem 1.
+
+\section{What remains open for this approach}
+Write $R_n=A_n/B_n$ in lowest terms with $B_n>0$. The real estimate would prove irrationality of $G$ if $B_n=o((3+\sqrt8)^{2n})$ along an infinite subsequence: for $G=a/b$ the positive integer $aB_n-bA_n$ would tend to zero. The valuation calculation controls only the factor two in $B_n$. In particular, assuming $G=a/b$ gives no equality between $a/b$ and the limit in $\Q_2$. A useful next test is to measure cancellation at odd primes in the determinant ratios before seeking sharper local error estimates.
+\begin{thebibliography}{9}
+\bibitem{B} F. Beukers, \href{https://webspace.science.uu.nl/~beuke106/padicL.pdf}{\emph{Irrationality of some $p$-adic $L$-values}}, especially the introduction.
+\bibitem{C} F. Calegari, \href{https://arxiv.org/abs/math/0408214}{\emph{Irrationality of certain $p$-adic periods for small $p$}}, arXiv:math/0408214.
+\end{thebibliography}
+\end{document}
+
+
